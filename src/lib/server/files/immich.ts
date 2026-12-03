@@ -70,6 +70,8 @@ export async function syncIbs3WithImmich() {
 				filename: photo.file.filename,
 				deviceAssetId: `ibs3-${photo.uploader?.ldapId ?? 'null'}-${photo.id}`,
 				deviceId: 'ibs3',
+				fileCreatedAt: '', // ibs photo datum
+				fileModifiedAt: '', // ibs upload datum?
 			},
 		})
 	}
