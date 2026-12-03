@@ -108,6 +108,7 @@ model User {
   LeaderboardEntry   LeaderboardEntry[]
   CalendarEventUsers CalendarEventUser[]
   CalendarEvents     CalendarEvent[]
+  immichPersons      ImmichPerson[]
 }
 
 model Account {
@@ -799,9 +800,15 @@ model Photo {
   // visible
   visible Boolean @default(true)
 
+
   // Photo
   file   File   @relation(fields: [fileId], references: [id], onDelete: Cascade)
   fileId String
+
+  // Immich
+  immichAssetId String?
+  immichType    String?
+  immichPeople ImmichPerson[]
 
   // Description
   description String?
@@ -819,6 +826,16 @@ model Photo {
   activityPhotos  Activity?  @relation("activityPhotos", fields: [activityPhotoId], references: [id], onDelete: SetNull)
   activityPhotoId Int?
   activities      Activity[]
+}
+
+model ImmichPerson {
+  user   User @relation(fields: [userId], references: [id])
+  userId Int
+
+  photo Photo @relation(fields: [photoId], references: [id])
+  photoId     Int
+
+  @@id([userId, photoId])
 }
 
 model PhotoTag {

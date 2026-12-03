@@ -1,13 +1,38 @@
 <script lang="ts">
-	import { getAssetBlob } from '$lib/immich.remote'
+	import { imagePreview } from '$lib/imagePreviewStore'
+	import { getAssetBlob, syncIBS3WithImmich } from '$lib/immich.remote'
+	import { toast } from '$lib/notification'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
+
+	async function syncButton() {
+		try {
+			await syncIBS3WithImmich()
+		} catch (err) {
+			console.error(err)
+			toast({
+				type: 'danger',
+				title: 'Oei',
+				message: err.body.message,
+			})
+		}
+	}
 </script>
 
 <div>
-	{#each data.data as asset}
-		<img src={await getAssetBlob(asset.id)} alt={'foto'} />
+	<button onclick={() => syncButton()}> Syncronizeer met Immich </button>
+
+	{#each data.data as photo}
+		<p>{photo.id}</p>
+	{/each}
+
+	<!-- {#each data.data as asset}
+		{@const blob = await getAssetBlob(asset.id)}
+		<img
+			onclick={() => imagePreview({ image: blob })}
+			src={blob}
+			alt="⏳" />
 		<table>
 			<thead>
 				<tr>
@@ -25,7 +50,7 @@
 			</tbody>
 		</table>
 		<br />
-	{/each}
+	{/each} -->
 </div>
 
 <style lang="scss">

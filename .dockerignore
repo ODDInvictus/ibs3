@@ -4,3 +4,4 @@ static/upload
 backend/node_modules
 backend/test
 prisma/migrations
+whatsapp
