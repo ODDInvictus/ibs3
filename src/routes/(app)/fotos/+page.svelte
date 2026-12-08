@@ -27,6 +27,7 @@
 			<a class="button" href="/fotos/album/geen-tags">Foto's zonder tag</a>
 			<a class="button btn-info" href="/fotos/upload">Upload foto's </a>
 			<a class="button btn-secondary" href="/fotos/slideshow">Slideshow</a>
+			<a class="button btn-secondary" href="/fotos/persoon">Foto's per persoon</a>
 		</div>
 	</div>
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms'
 	import { LDAP_IDS } from '$lib/constants'
+	import PhotoFaces from '$lib/components/photo-faces.svelte'
 	import ProfileIcon from '$lib/components/profile-icon.svelte'
 	import Title from '$lib/components/title.svelte'
 	import { formatDateHumanReadable, formatDateTimeHumanReadable } from '$lib/dateUtils'
@@ -187,13 +188,13 @@
 					{#if data.photo.peopleTagged.length === 0}
 						niemand
 					{:else}
-						{#each data.photo.peopleTagged as person}
-							<a href="/leden/{person.user.ldapId}">{person.user.firstName}</a>&nbsp;
+						{#each data.photo.peopleTagged as person (person.userId)}
+							<a href="/fotos/persoon/{person.user.ldapId}">{person.user.firstName}</a>&nbsp;
 						{/each}
 					{/if}
 				</p>
 				<p class="mb-1">Tags:</p>
-				{#each data.photo.tags as tag}
+				{#each data.photo.tags as tag (tag.photoTag.id)}
 					<span onclick={() => removeTag(tag.photoTag.id)} class="ibs-chip removable">
 						{tag.photoTag.name}
 					</span>
@@ -296,13 +297,15 @@
 		</div>
 
 		<div class="image-container">
-			<img
+			<PhotoFaces
 				onclick={() =>
 					imagePreview({
 						image: data.photoUrl ?? '',
 					})}
-				src={data.photoUrl}
-				alt="Foto {data.photo.id}" />
+				src={data.photoUrl ?? ''}
+				alt="Foto {data.photo.id}"
+				people={data.photo.immichPeople}
+				unknownPeople={data.photo.immichUnknownPeople} />
 		</div>
 	</div>
 {/if}
@@ -341,10 +344,7 @@
 	.image-container {
 		grid-column: span 2;
 
-		img {
-			max-width: 100%;
-			max-height: calc(100vh - var(--topbar-height) - 10rem);
-		}
+		--photo-max-height: calc(100vh - var(--topbar-height) - 10rem);
 	}
 
 	.admin-container {
@@ -389,6 +389,10 @@
 			& > hr:first-child {
 				display: block;
 			}
+		}
+
+		.admin-container {
+			grid-column: span 1;
 		}
 
 		.comment-container {

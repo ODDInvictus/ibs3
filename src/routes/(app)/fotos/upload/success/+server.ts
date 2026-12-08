@@ -210,8 +210,10 @@ async function saveChange(body: SaveChangeBodyType, user: User) {
 			}))
 
 			// Now we have all the users, we can add them to the photo
+			// People can already be tagged, by hand or by the Immich sync
 			await db.photoPersonTag.createMany({
 				data: input,
+				skipDuplicates: true,
 			})
 
 			return success({}, 'Wijziging opgeslagen')

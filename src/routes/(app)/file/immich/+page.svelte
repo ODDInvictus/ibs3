@@ -1,14 +1,27 @@
 <script lang="ts">
-	import { imagePreview } from '$lib/imagePreviewStore'
-	import { getAssetBlob, syncIBS3WithImmich } from '$lib/immich.remote'
+	import { remoteSyncIBS3WithImmich, remoteSyncIB3TagsWithImmich, remoteSyncImmichPeopleWithIBS3 } from '$lib/immich.remote'
 	import { toast } from '$lib/notification'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
 
-	async function syncButton() {
+	let errs = $state<string[]>([])
+
+	async function syncButton(type: string) {
 		try {
-			await syncIBS3WithImmich()
+			switch (type) {
+				case 'fotos':
+					errs = []
+					errs = await remoteSyncIBS3WithImmich()
+					break
+				case 'tags':
+					await remoteSyncIB3TagsWithImmich()
+					break
+				case 'personen':
+					errs = []
+					errs = await remoteSyncImmichPeopleWithIBS3()
+					break
+			}
 		} catch (err) {
 			console.error(err)
 			toast({
@@ -21,9 +34,20 @@
 </script>
 
 <div>
-	<button onclick={() => syncButton()}> Syncronizeer met Immich </button>
+	<button onclick={() => syncButton('fotos')}> Syncronizeer Fotos </button>
+	<button onclick={() => syncButton('tags')}> Syncronizeer Tags </button>
+	<button onclick={() => syncButton('personen')}> Syncronizeer Personen </button>
 
-	{#each data.data as photo}
+	{#if errs.length > 0}
+		<h2>Fouten ({errs.length})</h2>
+		<ul>
+			{#each errs as err (err)}
+				<li>{err}</li>
+			{/each}
+		</ul>
+	{/if}
+
+	{#each data.data as photo (photo.id)}
 		<p>{photo.id}</p>
 	{/each}
 

@@ -69,6 +69,7 @@ model User {
   accessDisabled  Boolean   @default(false)
   discordUsername String?
   whatsappJid     String?   @unique
+  immichPersonId  String?   @unique
 
   StrafbakGiven     Strafbak[]        @relation("strafbakGiver")
   StrafbakReceived  Strafbak[]        @relation("strafbakReceiver")
@@ -807,8 +808,9 @@ model Photo {
 
   // Immich
   immichAssetId String?
-  immichType    String?
+  immichInAlbum Boolean @default(false)
   immichPeople ImmichPerson[]
+  immichUnknownPeople ImmichUnknownPerson[]
 
   // Description
   description String?
@@ -829,13 +831,36 @@ model Photo {
 }
 
 model ImmichPerson {
-  user   User @relation(fields: [userId], references: [id])
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId Int
 
-  photo Photo @relation(fields: [photoId], references: [id])
-  photoId     Int
+  photo   Photo @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  photoId Int
+
+  // Positie van het gezicht, als fractie (0-1) van de breedte/hoogte van de foto
+  x1 Float?
+  y1 Float?
+  x2 Float?
+  y2 Float?
 
   @@id([userId, photoId])
+}
+
+// Persoon die Immich herkent, maar die (nog) niet aan een User gekoppeld is
+model ImmichUnknownPerson {
+  immichPersonId String
+  name           String? // null als de persoon in Immich geen naam heeft
+
+  photo   Photo @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  photoId Int
+
+  // Positie van het gezicht, als fractie (0-1) van de breedte/hoogte van de foto
+  x1 Float?
+  y1 Float?
+  x2 Float?
+  y2 Float?
+
+  @@id([immichPersonId, photoId])
 }
 
 model PhotoTag {

@@ -25,6 +25,17 @@ export const load = (async ({ params, locals, url }) => {
 					},
 				},
 			},
+			immichPeople: {
+				include: {
+					user: {
+						select: {
+							firstName: true,
+							lastName: true,
+						},
+					},
+				},
+			},
+			immichUnknownPeople: true,
 			tags: {
 				select: {
 					photoTag: {

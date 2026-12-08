@@ -51,7 +51,6 @@ export async function getNextBirthdaysInLine(): Promise<User[]> {
 	const date = filtered[0].birthDate.getDate()
 
 	for (const u of filtered.splice(1)) {
-		console.log(u.birthDate, u.firstName, q[0].birthDate)
 		if (u.birthDate.getMonth() == month && u.birthDate.getDate() == date) {
 			res.push(u)
 		} else {
