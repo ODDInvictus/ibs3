@@ -10,7 +10,7 @@
 </script>
 
 <div class="gallery">
-	{#each photos as photo}
+	{#each photos as photo (photo.id)}
 		<figure class="photo">
 			<img
 				src={getPictureUrl(photo.file.filename, 'thumbnail')}

@@ -304,8 +304,7 @@
 					})}
 				src={data.photoUrl ?? ''}
 				alt="Foto {data.photo.id}"
-				people={data.photo.immichPeople}
-				unknownPeople={data.photo.immichUnknownPeople} />
+				people={data.photo.immichPeople} />
 		</div>
 	</div>
 {/if}

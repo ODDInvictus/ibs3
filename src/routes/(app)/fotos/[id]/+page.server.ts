@@ -35,7 +35,6 @@ export const load = (async ({ params, locals, url }) => {
 					},
 				},
 			},
-			immichUnknownPeople: true,
 			tags: {
 				select: {
 					photoTag: {
